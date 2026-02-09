@@ -1,24 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Image Manager (Next.js)
+
+Black/blue themed Next.js app built to perform **Image CRUD**. Right now the UI uses a **localStorage mock** so you can work on the frontend immediately. When you provide the **4 CRUD APIs**, we’ll integrate them using **Axios** without changing the UI.
 
 ## Getting Started
 
-First, run the development server:
+### 1) Install + run
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2) API base URL (for later integration)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+When you’re ready to connect your backend:
+
+- Copy `env.example` to `.env.local`
+- Set `NEXT_PUBLIC_API_BASE_URL` to your backend root URL (example: `http://localhost:8000`)
+
+### 3) Where to integrate the 4 CRUD APIs
+
+- **Axios instance**: `src/lib/http.ts`
+- **Image HTTP client skeleton**: `src/lib/images/httpClient.ts`
+- **Current local/mock client** (used by the UI right now): `src/lib/images/client.ts`
+
+Once you share the 4 endpoints (list/create/update/delete), I’ll implement `httpClient.ts` and switch the UI to use it.
 
 ## Learn More
 
