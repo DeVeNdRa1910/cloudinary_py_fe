@@ -18,6 +18,8 @@ export default function Home() {
     setTheme(activeTab);
   }, [activeTab, setTheme]);
 
+  console.log("Active Tab:", activeTab);
+
   return (
     <div className="space-y-10 relative" data-scroll-section>
       {/* Background Rotating Car */}
